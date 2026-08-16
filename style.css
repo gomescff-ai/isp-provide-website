@@ -1,0 +1,857 @@
+/* ============================================================
+   1. IMPORTAÇÕES E CONFIGURAÇÕES GERAIS
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800;900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    background-color: #f8fafc;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+}
+
+p, span, button, a, input, li {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+}
+
+/* ============================================================
+   2. ESTRUTURA DO GRID PRINCIPAL
+   ============================================================ */
+.sitegrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    width: 100%; 
+    max-width: 100%; 
+    padding: 0; 
+    margin: 0;
+    grid-template-areas:
+    "hero hero"
+    "planos planos"
+    "verificador verificador"
+    "quemsomos quemsomos"
+    "avaliaçoes avaliaçoes"
+    "central central"
+    "rodape rodape";
+}
+
+.hero { grid-area: hero; }
+.planos { grid-area: planos; }
+.secao-verificador { grid-area: verificador; }
+.quemsomos { grid-area: quemsomos; }
+.secao-avaliacoes { grid-area: avaliaçoes; }
+.secao-central { grid-area: central; }
+.footer { grid-area: rodape; }
+
+/* ============================================================
+   3. NAVBAR DESKTOP & EFEITO LIQUID GLASS
+   ============================================================ */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    z-index: 2000;
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) scale(1);
+    width: calc(100% - 60px);
+    max-width: 1400px;
+    box-sizing: border-box;
+    background-color: transparent;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                top 0.4s ease, 
+                background-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.navbar img {
+    width: auto;
+    height: 55px;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar ul {
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar ul li a:hover {
+    color: #FF4C20;
+}
+
+.navbar .area {
+    background-color: #ffffff;
+    padding: 12px 24px;
+    color: #093225;
+    font-weight: 700;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 1rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); 
+    transition: all 0.3s ease;
+}
+
+.navbar .area:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Efeito Liquid / Glassmorphism Ativo no Scroll */
+.navbar.active {
+    top: 20px;
+    max-width: 1200px;
+    transform: translateX(-50%) scale(0.95); 
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    background: rgba(255, 255, 255, 0.15) !important; 
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); 
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.navbar.active ul li a {
+    color: #ffffff;
+}
+
+.navbar.active .area {
+    background-color: #FF4C20;
+    color: #ffffff;
+}
+
+/* Botão Hambúrguer (Escondido no Desktop) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 2100;
+    padding: 0;
+}
+
+.hamburger span {
+    width: 100%;
+    height: 3px;
+    background-color: #ffffff;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Animação X do Hambúrguer quando ativo */
+.hamburger.open span:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+}
+
+/* ============================================================
+   4. HERO SECTION (PARÁGRAFO AJUSTADO)
+   ============================================================ */
+.hero {
+    padding-top: 140px;
+    padding-bottom: 60px;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3)), url('./src/hero3.png');
+    background-size: cover;
+    background-position: center;
+    min-height: 105vh;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.h1hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 750px;
+    padding: 0 60px;
+}
+
+.h1hero h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: #ffffff;
+}
+
+/* Reduzido o espaço do parágrafo */
+.h1hero p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    margin-bottom: 28px; /* Ajustado: Espaçamento enxuto */
+    padding-bottom: 0;  /* Zerado o antigo padding-bottom gigantesco */
+}
+
+.btn-hero {
+    padding: 16px 36px;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    background-color: #FF4C20;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    box-shadow: 0 10px 20px rgba(255, 76, 32, 0.3);
+}
+
+.btn-hero:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(255, 76, 32, 0.4);
+}
+
+/* ============================================================
+   5. SEÇÃO DE PLANOS
+   ============================================================ */
+.planos {
+    padding: 80px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.planos h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 50px;
+    color: #093225;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 100%;
+}
+
+.card-plano {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 35px 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-plano:hover {
+    transform: translateY(-8px);
+    border-color: #FF4C20;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.plano-header h3 {
+    font-size: 2rem;
+    margin: 0;
+    color: #0f172a;
+}
+
+.plano-preco {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #093225;
+    margin: 20px 0;
+}
+
+.beneficios-titulo {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #94a3b8;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+}
+
+.plano-beneficios ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+}
+
+.plano-beneficios li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+    color: #334155;
+}
+
+.plano-beneficios li i {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.icon-check { stroke: #10b981; stroke-width: 2.5; }
+.icon-feature { stroke: #FF4C20; stroke-width: 2; }
+
+.btn-contratar {
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    color: #ffffff;
+    font-size: 1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    background-color: #FF4C20;
+    transition: transform 0.3s ease;
+}
+
+.btn-contratar:hover {
+    transform: scale(1.03);
+}
+
+/* ============================================================
+   6. VERIFICADOR DE CEP
+   ============================================================ */
+.secao-verificador {
+    width: 100%;
+    background-color: #093225;
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-verificador {
+    max-width: 1000px;
+    width: 100%;
+    text-align: center;
+}
+
+.container-verificador h2 {
+    color: #ffffff;
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+}
+
+.container-verificador p {
+    color: #94a3b8;
+    font-size: 1.1rem;
+    margin-bottom: 35px;
+}
+
+.formulario-cep {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.formulario-cep input {
+    padding: 16px 22px;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 350px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    outline: none;
+}
+
+.formulario-cep button {
+    background-color: #25d366;
+    color: #051d16;
+    font-weight: 800;
+    padding: 16px 32px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.resultado-box.hidden {
+    opacity: 0;
+    max-height: 0;
+    padding: 0;
+    overflow: hidden;
+    transition: all 0.4s ease-out;
+}
+
+.resultado-box {
+    opacity: 1;
+    max-height: 200px;
+    padding: 20px;
+    margin-top: 30px;
+    background-color: rgba(37, 211, 102, 0.15);
+    border: 1px solid #25d366;
+    border-radius: 12px;
+    color: #ffffff;
+}
+
+/* ============================================================
+   7. SEÇÃO QUEM SOMOS
+   ============================================================ */
+.quemsomos {
+    width: 100%;
+    padding: 90px 40px;
+    display: flex;
+    justify-content: center;
+    background-color: #ffffff;
+}
+
+.quemsomos-container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 60px;
+}
+
+.quemsomos-texto { flex: 1; }
+
+.quemsomos-texto .h1-sobrenos {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #FF4C20;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.quemsomos-texto h2 {
+    font-size: 2.5rem;
+    color: #093225;
+    margin-bottom: 20px;
+}
+
+.quemsomos-texto p {
+    font-size: 1.05rem;
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.btn-sobrenos a {
+    display: inline-block;
+    padding: 16px 36px;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    background-color: #FF4C20;
+    transition: transform 0.4s ease;
+}
+
+.quemsomos-imagem {
+    border: 2px solid #cbd5e1;
+    border-radius: 22px;
+    flex: 1;
+}
+
+.quemsomos-imagem img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 20px;
+    transform: translate(15px, 15px);
+    transition: transform 0.3s ease;
+}
+
+.quemsomos-imagem:hover img {
+    transform: translate(0, 0);
+}
+
+/* ============================================================
+   8. AVALIAÇÕES & DEPOIMENTOS
+   ============================================================ */
+.secao-avaliacoes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+    flex-direction: column;
+}
+
+.titulo-secao {
+    text-align: center;
+    max-width: 700px;
+}
+
+.titulo-secao h2 {
+    color: #093225;
+    font-size: 2.4rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.titulo-secao p {
+    color: #475569;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.carrosel-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.google-img img {
+    width: 110px;
+    height: auto;
+}
+
+.carrosel-depoimentos {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    padding: 15px 0;
+    mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.carrosel-pista {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: rodarCarrosel 20s linear infinite;
+}
+
+@keyframes rodarCarrosel {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.comentario {
+    flex: 0 0 300px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+}
+
+.btn-avaliacoes {
+    background-color: #FF4C20;
+    color: #ffffff;
+    padding: 16px 36px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* ============================================================
+   9. CENTRAL DE ATENDIMENTO (SEM TOM ESBRANQUIÇADO)
+   ============================================================ */
+.secao-central {
+    width: 100%;
+    background-color: #093225 !important; /* Forçado fundo verde escuro firme */
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1 !important;
+}
+
+.central {
+    max-width: 1200px;
+    width: 100%;
+    text-align: center;
+}
+
+.central h2 {
+    color: #ffffff !important;
+    font-size: 2.4rem;
+    margin-bottom: 45px;
+}
+
+.container-central {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 100%;
+}
+
+.central-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    color: #ffffff;
+    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.central-item:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #FF4C20;
+}
+
+.central-item > .icon-central:first-child {
+    width: 40px;
+    height: 40px;
+    stroke: #FF4C20;
+    stroke-width: 2;
+    margin-bottom: 20px;
+}
+
+.central-item h3 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    margin: 0 0 12px 0;
+}
+
+.central-item p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0 0 25px 0;
+}
+
+/* ============================================================
+   10. FOOTER (SEM TOM ESBRANQUIÇADO)
+   ============================================================ */
+.footer {
+    width: 100%;
+    background-color: #051d16 !important; /* Tom verde ultra escuro sólido */
+    color: #cbd5e1;
+    padding-top: 80px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 1 !important;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1fr 1.2fr;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.footer-brand .footer-logo {
+    height: 45px;
+    width: auto;
+    margin-bottom: 20px;
+}
+
+.footer-title {
+    color: #ffffff !important;
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.footer-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 30px;
+    height: 3px;
+    background-color: #FF4C20;
+    border-radius: 2px;
+}
+
+.footer-links { list-style: none; padding: 0; margin: 0; }
+.footer-links li { margin-bottom: 12px; }
+
+.footer-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+}
+
+.footer-contact-item strong {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    background-color: #03140e !important;
+    padding: 25px 0;
+}
+
+.footer-bottom-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ============================================================
+   11. ADAPTAÇÃO MOBILE & MENU HAMBÚRGUER (MAX-WIDTH: 768PX)
+   ============================================================ */
+/* ============================================================
+   AJUSTES EXCLUSIVOS PARA MOBILE (MAX-WIDTH: 768PX)
+   ============================================================ */
+@media (max-width: 768px) {
+
+    .sitegrid {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    /* 1. NAVBAR & HAMBÚRGUER MOBILE */
+    .hamburger {
+        display: flex;
+    }
+
+    .navbar {
+        top: 15px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 90% !important;
+        padding: 12px 20px !important;
+        background: rgba(9, 50, 37, 0.85) !important;
+        backdrop-filter: blur(12px) saturate(180%);
+        -webkit-backdrop-filter: blur(12px) saturate(180%);
+        border-radius: 16px !important;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: rgba(9, 50, 37, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-radius: 16px;
+        padding: 25px 20px;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        display: none;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .navbar ul {
+        flex-direction: column !important;
+        gap: 15px !important;
+        text-align: center;
+    }
+
+    /* 2. HERO APENAS NO MOBILE: Esticada, homem centralizado e texto enxuto */
+    .hero {
+        padding-top: 130px !important;
+        padding-bottom: 60px !important;
+        min-height: 90vh !important; /* Altura esticada só no celular */
+        text-align: center !important;
+        justify-content: center !important;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.4)), url('./src/hero3.png');
+        background-size: cover;
+        background-position: center right !important; /* Homem centralizado no mobile */
+    }
+
+    .h1hero {
+        align-items: center !important;
+        padding: 0 20px !important;
+        max-width: 100% !important;
+    }
+
+    .h1hero h1 {
+        font-size: 2rem !important;
+        line-height: 1.25 !important;
+        margin-bottom: 12px !important;
+    }
+
+    .h1hero p {
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+        margin-bottom: 20px !important;
+        padding-bottom: 0 !important;
+    }
+
+    .btn-hero {
+        width: 100% !important;
+        max-width: 280px;
+        text-align: center;
+    }
+
+    /* 3. ESPAÇAMENTO MAIOR ENTRE AS SEÇÕES NO MOBILE */
+    .planos,
+    .secao-verificador,
+    .quemsomos,
+    .secao-avaliacoes,
+    .secao-central {
+        padding-top: 90px !important;
+        padding-bottom: 90px !important;
+    }
+
+    /* 4. OUTROS ELEMENTOS EM 1 COLUNA NO MOBILE */
+    .cards, 
+    .container-central, 
+    .footer-container {
+        grid-template-columns: 1fr !important;
+    }
+
+    .quemsomos-container {
+        flex-direction: column-reverse !important;
+    }
+}
