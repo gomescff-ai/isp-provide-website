@@ -503,11 +503,14 @@ p, span, button, a, input, li {
 /* ============================================================
    8. AVALIAÇÕES & DEPOIMENTOS
    ============================================================ */
+/* ============================================================
+   8. AVALIAÇÕES & DEPOIMENTOS (ESTILO GOOGLE REVIEWS)
+   ============================================================ */
 .secao-avaliacoes {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 30px;
+    gap: 40px;
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
@@ -540,10 +543,12 @@ p, span, button, a, input, li {
     width: 100%;
     overflow: hidden;
 }
-
 .google-img img {
-    width: 110px;
-    height: auto;
+
+width: 110px;
+
+height: auto;
+
 }
 
 .carrosel-depoimentos {
@@ -557,9 +562,13 @@ p, span, button, a, input, li {
 
 .carrosel-pista {
     display: flex;
-    gap: 20px;
+    gap: 24px;
     width: max-content;
-    animation: rodarCarrosel 20s linear infinite;
+    animation: rodarCarrosel 25s linear infinite;
+}
+
+.carrosel-pista:hover {
+    animation-play-state: paused; /* Pausa ao passar o mouse */
 }
 
 @keyframes rodarCarrosel {
@@ -567,13 +576,84 @@ p, span, button, a, input, li {
     100% { transform: translateX(-50%); }
 }
 
+/* Card Estilo Google Reviews */
 .comentario {
-    flex: 0 0 300px;
+    flex: 0 0 340px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 16px;
-    padding: 22px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comentario:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Header do Usuário */
+.comentario-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.usuario-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-google {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #093225;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+.usuario-detalhes h4 {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.usuario-detalhes span {
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.icon-google {
+    width: 20px;
+    height: 20px;
+}
+
+/* Estrelas do Google */
+.estrelas-google {
+    display: flex;
+    gap: 2px;
+    color: #FBBC04; /* Amarelo Padrão do Google */
+    font-size: 1rem;
+}
+
+/* Texto da Avaliação */
+.comentario p {
+    font-size: 0.9rem;
+    color: #334155;
+    line-height: 1.5;
+    margin: 0;
 }
 
 .btn-avaliacoes {
@@ -583,8 +663,12 @@ p, span, button, a, input, li {
     border-radius: 12px;
     text-decoration: none;
     font-weight: 700;
+    transition: transform 0.3s ease;
 }
 
+.btn-avaliacoes:hover {
+    transform: scale(1.03);
+}
 /* ============================================================
    9. CENTRAL DE ATENDIMENTO (SEM TOM ESBRANQUIÇADO)
    ============================================================ */
@@ -735,6 +819,34 @@ p, span, button, a, input, li {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+.footer-legal {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px 20px 0 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-legal p {
+    color: #64748b;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.footer-legal a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.footer-legal a:hover {
+    color: #ffffff;
 }
 
 /* ============================================================
