@@ -80,7 +80,7 @@ p, span, button, a, input, li {
 
 .navbar img {
     width: auto;
-    height: 55px;
+    height: 85px;
 }
 
 .nav-menu {
@@ -544,9 +544,7 @@ p, span, button, a, input, li {
     overflow: hidden;
 }
 .google-img img {
-
 width: 110px;
-
 height: auto;
 
 }
@@ -761,14 +759,18 @@ height: auto;
     padding: 0 20px;
     display: grid;
     grid-template-columns: 1.4fr 0.8fr 1fr 1.2fr;
-    gap: 40px;
+    gap: 35px;
     margin-bottom: 60px;
+    justify-self: space-between;
 }
 
 .footer-brand .footer-logo {
-    height: 45px;
+    height: 85px;
     width: auto;
-    margin-bottom: 20px;
+    margin-bottom: 5px;
+}
+.footer-tagline{
+    margin: 12px
 }
 
 .footer-title {
@@ -803,6 +805,9 @@ height: auto;
     color: #ffffff;
 }
 
+.footer-contact-item{
+    gap: 20px;
+}
 .footer-contact-item strong {
     color: #ffffff;
 }
@@ -819,6 +824,7 @@ height: auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-direction: column;
 }
 .footer-legal {
     max-width: 1200px;
